@@ -34,6 +34,9 @@ Swagger : http://localhost:5080/swagger
 dotnet test tests/ProductCatalog.Tests/ProductCatalog.Tests.csproj
 ```
 
+## Intégration continue
+Le workflow [`.NET API`](../.github/workflows/dotnet-desktop.yml) se déclenche sur les push et pull requests vers `main`. Il restaure les dépendances, compile l'API, exécute les tests unitaires et publie l'API en `Debug` et `Release`. Chaque configuration produit un artefact `ProductCatalog.Api-Debug` ou `ProductCatalog.Api-Release`, téléchargeable dans GitHub Actions. Aucun certificat Windows ni SQL Server n'est nécessaire pour ces tests ; ce workflow ne déploie pas l'API.
+
 ## Exemples HTTP
 ```bash
 curl -X POST http://localhost:5080/api/products -H 'Content-Type: application/json' -d '{"name":"Clavier","price":49.90,"stock":10}'
