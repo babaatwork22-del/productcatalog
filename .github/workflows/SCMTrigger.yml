@@ -8,7 +8,7 @@ on:
     - release/*
     - develop
   schedule:
-    - cron: 0-29/10 * * * *
+    #- cron: 0-29/10 * * * *
       #This has a time zone
     #- cron: 43 9-16/2 * * 1-5 #this is a comment
     #- cron: "*/15 * * * *"
